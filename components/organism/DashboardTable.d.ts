@@ -18,6 +18,7 @@ export interface DashboardTableProps {
     onSearch(value: string): void;
     onDownloadCsv(): void;
     downloading: boolean;
+    cellHref?(column: DashboardColumn, row: DashboardRow): string | undefined;
 }
 export declare const DashboardTable: React.FC<DashboardTableProps>;
 export default DashboardTable;

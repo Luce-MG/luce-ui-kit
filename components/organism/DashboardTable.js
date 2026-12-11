@@ -97,6 +97,14 @@ var useStyles = ThemeProvider_1.makeStyles(function (theme) { return ({
         textAlign: 'right',
         fontVariantNumeric: 'tabular-nums'
     },
+    link: {
+        color: dashboard_1.DASHBOARD_COLORS.primary,
+        textDecoration: 'none',
+        '&:hover': {
+            color: dashboard_1.DASHBOARD_COLORS.primaryHover,
+            textDecoration: 'underline'
+        }
+    },
     row: {
         '&:hover': {
             background: dashboard_1.DASHBOARD_COLORS.rowHover
@@ -129,7 +137,7 @@ var useStyles = ThemeProvider_1.makeStyles(function (theme) { return ({
 // top, a scrolling body under a sticky header, and paging, the record count
 // and the CSV download along the bottom.
 var DashboardTable = function (_a) {
-    var dashboardKey = _a.dashboardKey, columns = _a.columns, rows = _a.rows, loading = _a.loading, generated = _a.generated, emptyMessage = _a.emptyMessage, sortBy = _a.sortBy, sortAscending = _a.sortAscending, onSort = _a.onSort, page = _a.page, rowsPerPage = _a.rowsPerPage, totalCount = _a.totalCount, onChangePage = _a.onChangePage, search = _a.search, onSearch = _a.onSearch, onDownloadCsv = _a.onDownloadCsv, downloading = _a.downloading;
+    var dashboardKey = _a.dashboardKey, columns = _a.columns, rows = _a.rows, loading = _a.loading, generated = _a.generated, emptyMessage = _a.emptyMessage, sortBy = _a.sortBy, sortAscending = _a.sortAscending, onSort = _a.onSort, page = _a.page, rowsPerPage = _a.rowsPerPage, totalCount = _a.totalCount, onChangePage = _a.onChangePage, search = _a.search, onSearch = _a.onSearch, onDownloadCsv = _a.onDownloadCsv, downloading = _a.downloading, cellHref = _a.cellHref;
     var classes = useStyles();
     var pageCount = Math.max(1, Math.ceil(totalCount / rowsPerPage));
     var enumColumns = new Set(columns
@@ -179,8 +187,9 @@ var DashboardTable = function (_a) {
                     var value = enumColumns.has(column.key)
                         ? dashboard_1.formatDashboardEnum(row[column.key])
                         : dashboard_1.formatDashboardCell(row[column.key], column.type);
+                    var href = cellHref === null || cellHref === void 0 ? void 0 : cellHref(column, row);
                     return (react_1.default.createElement(TableCell_1.default, { key: column.key, title: value, className: clsx_1.default(classes.cell, dashboard_1.isDashboardNumericColumn(column.type) &&
-                            classes.numeric) }, value));
+                            classes.numeric) }, href ? (react_1.default.createElement("a", { href: href, target: "_blank", rel: "noopener noreferrer", className: classes.link }, value)) : (value)));
                 }))); }))))),
         react_1.default.createElement("div", { className: classes.footer },
             react_1.default.createElement(DashboardPagination_1.default, { page: page, pageCount: pageCount, disabled: !generated, onChangePage: onChangePage }),
