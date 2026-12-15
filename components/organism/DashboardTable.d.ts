@@ -1,5 +1,5 @@
 import React from 'react';
-import { DashboardColumn, DashboardRow } from '../../lib/dashboard';
+import { DashboardAggregate, DashboardColumn, DashboardRow } from '../../lib/dashboard';
 export interface DashboardTableProps {
     dashboardKey: string;
     columns: DashboardColumn[];
@@ -19,6 +19,7 @@ export interface DashboardTableProps {
     onDownloadCsv(): void;
     downloading: boolean;
     cellHref?(column: DashboardColumn, row: DashboardRow): string | undefined;
+    totals?: DashboardAggregate[];
 }
 export declare const DashboardTable: React.FC<DashboardTableProps>;
 export default DashboardTable;

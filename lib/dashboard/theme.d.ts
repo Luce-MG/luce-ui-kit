@@ -6,6 +6,7 @@ export declare const DASHBOARD_COLORS: {
     subtle: string;
     activePage: string;
     rowHover: string;
+    totalRow: string;
     accent: string;
     primary: string;
     primaryHover: string;

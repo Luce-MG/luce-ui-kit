@@ -9,6 +9,7 @@ var InputBase_1 = __importDefault(require("@material-ui/core/InputBase"));
 var Table_1 = __importDefault(require("@material-ui/core/Table"));
 var TableBody_1 = __importDefault(require("@material-ui/core/TableBody"));
 var TableCell_1 = __importDefault(require("@material-ui/core/TableCell"));
+var TableFooter_1 = __importDefault(require("@material-ui/core/TableFooter"));
 var TableHead_1 = __importDefault(require("@material-ui/core/TableHead"));
 var TableRow_1 = __importDefault(require("@material-ui/core/TableRow"));
 var clsx_1 = __importDefault(require("clsx"));
@@ -105,6 +106,20 @@ var useStyles = ThemeProvider_1.makeStyles(function (theme) { return ({
             textDecoration: 'underline'
         }
     },
+    totalCell: {
+        position: 'sticky',
+        bottom: 0,
+        background: dashboard_1.DASHBOARD_COLORS.totalRow,
+        borderTop: "2px solid " + dashboard_1.DASHBOARD_COLORS.primary,
+        borderBottom: 'none',
+        padding: theme.spacing(1.5, 2),
+        fontSize: 14,
+        fontWeight: 700,
+        color: dashboard_1.DASHBOARD_COLORS.heading,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis'
+    },
     row: {
         '&:hover': {
             background: dashboard_1.DASHBOARD_COLORS.rowHover
@@ -137,7 +152,7 @@ var useStyles = ThemeProvider_1.makeStyles(function (theme) { return ({
 // top, a scrolling body under a sticky header, and paging, the record count
 // and the CSV download along the bottom.
 var DashboardTable = function (_a) {
-    var dashboardKey = _a.dashboardKey, columns = _a.columns, rows = _a.rows, loading = _a.loading, generated = _a.generated, emptyMessage = _a.emptyMessage, sortBy = _a.sortBy, sortAscending = _a.sortAscending, onSort = _a.onSort, page = _a.page, rowsPerPage = _a.rowsPerPage, totalCount = _a.totalCount, onChangePage = _a.onChangePage, search = _a.search, onSearch = _a.onSearch, onDownloadCsv = _a.onDownloadCsv, downloading = _a.downloading, cellHref = _a.cellHref;
+    var dashboardKey = _a.dashboardKey, columns = _a.columns, rows = _a.rows, loading = _a.loading, generated = _a.generated, emptyMessage = _a.emptyMessage, sortBy = _a.sortBy, sortAscending = _a.sortAscending, onSort = _a.onSort, page = _a.page, rowsPerPage = _a.rowsPerPage, totalCount = _a.totalCount, onChangePage = _a.onChangePage, search = _a.search, onSearch = _a.onSearch, onDownloadCsv = _a.onDownloadCsv, downloading = _a.downloading, cellHref = _a.cellHref, _b = _a.totals, totals = _b === void 0 ? [] : _b;
     var classes = useStyles();
     var pageCount = Math.max(1, Math.ceil(totalCount / rowsPerPage));
     var enumColumns = new Set(columns
@@ -148,6 +163,20 @@ var DashboardTable = function (_a) {
         .map(function (column) { return column.key; }));
     // Below this width the table scrolls sideways instead of squeezing text.
     var tableMinWidth = columns.reduce(function (width, column) { var _a; return width + ((_a = COLUMN_WIDTHS[column.type]) !== null && _a !== void 0 ? _a : TEXT_COLUMN_MIN_WIDTH); }, 0);
+    var footerTotals = totals.filter(function (total) { return total.footerColumn; });
+    // A count under a text column reads "8 departments"; a total under a
+    // number column is formatted like the cells above it.
+    var totalCellValue = function (column, index) {
+        var total = footerTotals.find(function (item) { return item.footerColumn === column.key; });
+        if (!total)
+            return index === 0 ? 'Total' : '';
+        if (total.value === null)
+            return '';
+        if (dashboard_1.isDashboardNumericColumn(column.type)) {
+            return dashboard_1.formatDashboardCell(total.value, column.type);
+        }
+        return total.value + " " + total.label.toLowerCase();
+    };
     var message = (function () {
         if (loading)
             return react_1.default.createElement(CircularProgress_1.default, null);
@@ -190,7 +219,9 @@ var DashboardTable = function (_a) {
                     var href = cellHref === null || cellHref === void 0 ? void 0 : cellHref(column, row);
                     return (react_1.default.createElement(TableCell_1.default, { key: column.key, title: value, className: clsx_1.default(classes.cell, dashboard_1.isDashboardNumericColumn(column.type) &&
                             classes.numeric) }, href ? (react_1.default.createElement("a", { href: href, target: "_blank", rel: "noopener noreferrer", className: classes.link }, value)) : (value)));
-                }))); }))))),
+                }))); }))),
+                message === null && footerTotals.length > 0 && (react_1.default.createElement(TableFooter_1.default, null,
+                    react_1.default.createElement(TableRow_1.default, null, columns.map(function (column, index) { return (react_1.default.createElement(TableCell_1.default, { key: column.key, className: clsx_1.default(classes.totalCell, dashboard_1.isDashboardNumericColumn(column.type) && classes.numeric) }, totalCellValue(column, index))); })))))),
         react_1.default.createElement("div", { className: classes.footer },
             react_1.default.createElement(DashboardPagination_1.default, { page: page, pageCount: pageCount, disabled: !generated, onChangePage: onChangePage }),
             react_1.default.createElement("span", { className: classes.records }, generated ? totalCount + " Records" : ''),
