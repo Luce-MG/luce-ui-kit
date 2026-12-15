@@ -65,6 +65,7 @@ export interface DashboardAggregate {
     key: string;
     label: string;
     value: number | null;
+    footerColumn?: string | null;
 }
 export interface DashboardReport {
     key?: string;
