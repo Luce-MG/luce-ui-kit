@@ -67,7 +67,8 @@ var COLUMN_WIDTHS = (_a = {},
     _a[dashboard_1.DashboardColumnType.PERCENT] = 120,
     _a);
 var TEXT_COLUMN_WIDTH = 180;
-// Text wider than this wraps onto more lines instead of widening the column.
+// Text wider than this is cut with an ellipsis until the column is dragged
+// wider; hovering the cell shows it in full.
 var FITTED_MAX_WIDTH = 400;
 var DRAGGED_MIN_WIDTH = 60;
 var CELL_FONT_SIZE = 14;
@@ -114,7 +115,9 @@ var useStyles = ThemeProvider_1.makeStyles(function (theme) { return ({
         fontSize: CELL_FONT_SIZE,
         fontWeight: 600,
         color: dashboard_1.DASHBOARD_COLORS.heading,
-        overflowWrap: 'anywhere',
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
         cursor: 'pointer',
         userSelect: 'none'
     },
@@ -132,7 +135,9 @@ var useStyles = ThemeProvider_1.makeStyles(function (theme) { return ({
         padding: theme.spacing(1.25, 2),
         fontSize: CELL_FONT_SIZE,
         color: dashboard_1.DASHBOARD_COLORS.text,
-        overflowWrap: 'anywhere'
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis'
     },
     numeric: {
         textAlign: 'right',
@@ -156,7 +161,9 @@ var useStyles = ThemeProvider_1.makeStyles(function (theme) { return ({
         fontSize: CELL_FONT_SIZE,
         fontWeight: 700,
         color: dashboard_1.DASHBOARD_COLORS.heading,
-        overflowWrap: 'anywhere'
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis'
     },
     // The empty column that takes the space left over on the right.
     filler: {
@@ -326,7 +333,7 @@ var DashboardTable = function (_a) {
                             var numeric = dashboard_1.isDashboardNumericColumn(column.type);
                             var sortIcon = (react_1.default.createElement(Icons_1.default, { iconName: sortAscending ? 'ArrowTopIcon' : 'ArrowBottomIcon', width: 14, height: 14, className: classes.sortIcon }));
                             var sorted = sortBy === column.key;
-                            return (react_1.default.createElement(TableCell_1.default, { key: column.key, className: clsx_1.default(classes.headCell, numeric && classes.numeric), role: "button", tabIndex: 0, "aria-sort": sorted
+                            return (react_1.default.createElement(TableCell_1.default, { key: column.key, title: column.label, className: clsx_1.default(classes.headCell, numeric && classes.numeric), role: "button", tabIndex: 0, "aria-sort": sorted
                                     ? sortAscending
                                         ? 'ascending'
                                         : 'descending'
@@ -355,7 +362,7 @@ var DashboardTable = function (_a) {
                     react_1.default.createElement(TableCell_1.default, { "aria-hidden": true, className: clsx_1.default(classes.cell, classes.filler) }))); }))),
                 message === null && footerTotals.length > 0 && (react_1.default.createElement(TableFooter_1.default, null,
                     react_1.default.createElement(TableRow_1.default, null,
-                        columns.map(function (column, index) { return (react_1.default.createElement(TableCell_1.default, { key: column.key, className: clsx_1.default(classes.totalCell, dashboard_1.isDashboardNumericColumn(column.type) && classes.numeric) }, totalCellValue(column, index))); }),
+                        columns.map(function (column, index) { return (react_1.default.createElement(TableCell_1.default, { key: column.key, title: totalCellValue(column, index), className: clsx_1.default(classes.totalCell, dashboard_1.isDashboardNumericColumn(column.type) && classes.numeric) }, totalCellValue(column, index))); }),
                         react_1.default.createElement(TableCell_1.default, { "aria-hidden": true, className: clsx_1.default(classes.totalCell, classes.filler) })))))),
         react_1.default.createElement("div", { className: classes.footer },
             react_1.default.createElement(DashboardPagination_1.default, { page: page, pageCount: pageCount, disabled: !generated, onChangePage: onChangePage }),
