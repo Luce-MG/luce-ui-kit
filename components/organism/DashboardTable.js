@@ -171,18 +171,14 @@ var useStyles = ThemeProvider_1.makeStyles(function (theme) { return ({
         width: 9,
         cursor: 'col-resize',
         touchAction: 'none',
-        '&::after': {
+        // No line between columns until the pointer is on the edge.
+        '&:hover::after, &:active::after': {
             content: '""',
             position: 'absolute',
-            top: '25%',
-            bottom: '25%',
-            right: 0,
-            width: 2,
-            background: dashboard_1.DASHBOARD_COLORS.border
-        },
-        '&:hover::after, &:active::after': {
             top: 0,
             bottom: 0,
+            right: 0,
+            width: 3,
             background: dashboard_1.DASHBOARD_COLORS.primary
         }
     },
